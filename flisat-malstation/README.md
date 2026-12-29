@@ -13,37 +13,24 @@ Jede Datei wird **einmal** gedruckt. Alles aus **PETG** (Grau oder Schwarz ist e
 
 | Schritt | Datei | Inhalt | Filament ca. |
 |---|---|---|---|
-| 1 | `1_Probescheibe_zuerst_drucken.3mf` | 5-mm-Scheibe vom Halter | 23 g |
-| – | **Am Regal testen und zwei Maße prüfen**, siehe unten | | |
-| 2 | `2_Halter_und_Fingerschutz.3mf` | linker und rechter Halter, 2 Fingerschutzplatten | 162 g |
+| 1 | `1_Probescheibe_zuerst_drucken.3mf` | 5-mm-Scheibe vom Halter, nur bei einem anderen Regal nötig | 23 g |
+| 2 | `2_Halter_und_Fingerschutz.3mf` | linker und rechter Halter, 2 Fingerschutzplatten | 164 g |
 | 3 | `3_Abreissleiste.3mf` | 1 Abreißleiste, liegt diagonal | 273 g |
 | 4 | `4a_Becher_Buntstifte_PLA.3mf` | 1 Becher, 105,5 mm breit | 92 g **PLA** |
 |  | `4b_Becher_Filzstifte_PLA.3mf` | 1 Becher, 105,5 mm breit | 92 g **PLA** |
 |  | `4c_Becher_Wachsmaler_PLA.3mf` | 1 Schale, 105,5 mm breit | 60 g **PLA** |
-| 5 | `5_Trennwand.3mf` | 1 Trennwand mit Klemmring | 92 g |
+| 5 | `5_Trennwand.3mf` | 1 Trennwand mit Klemmring | 91 g |
 
 In `export/` liegt jedes Teil einzeln als STL (schon richtig gedreht) und als STEP, die Probescheibe nur als STL. Alles einmal drucken.
 Die beiden Halter sind verschieden: Der linke hat oben einen Pfosten, er ist der linke Anschlag für die Rolle.
 
 ![Druckplatten](druckplatten.png)
 
-### Test mit der Probescheibe
+### Probescheibe: Ergebnis vom 29.12.2026
 
-Von vorn über die Bodenkante schieben, einmal links und einmal in der Mitte.
-
-- [ ] Die Nase rastet hinter der Kante ein.
-- [ ] Nach oben und unten höchstens 0,5 mm Spiel.
-
-Zu stramm oder zu locker: nicht weiterdrucken, erst das Maß im Modell anpassen.
-
-### Vor Platte 2 und 5 nachmessen
-
-Diese zwei Maße stammen nur aus Fotos. Weicht eins um mehr als 1 mm ab, erst das Modell anpassen.
-
-| Maß | Im Modell | Betrifft |
-|---|---|---|
-| Oberkante der vorderen Bodenkante bis Unterseite der Rundstange | 73,7 mm | linker Halter |
-| Dicke der Rückwand | 15 mm | Trennwand |
+Die erste Scheibe rastet ein, hatte aber zu viel Spiel: Eine Bankkarte (0,76 mm) passte in den Spalt unter dem Boden.
+Die Greiföffnung der Halter ist deshalb 0,4 mm enger (18,85 statt 19,25 mm). Erwartet bleiben etwa 0,35 bis 0,5 mm Spiel.
+Datei 1 enthält schon die engere Form. Wer sichergehen will, druckt sie noch einmal vor den Haltern.
 
 ### Papierrolle
 
@@ -58,6 +45,8 @@ Rechts stoppt der Klemmring der Trennwand die Rolle, links der Pfosten am Halter
 - Schleifpapier Körnung 240, Malerkrepp
 
 ---
+
+Kosten pro Teil: siehe [KOSTEN.md](KOSTEN.md)
 
 ## Druckparameter Bambu Lab P2S (Bambu Studio)
 
@@ -134,5 +123,4 @@ Alle Festigkeitswerte sind berechnet, gebaut und belastet wurde noch nichts. Vor
 
 ## Maße
 
-Am Regal gemessen: Innenbreite 665 mm, Rundstange Ø 25 mm, Rückwand bis Stange 54 mm, Bodenkante vorn 18,8 mm hoch und 17,5–17,85 mm breit, Vertiefung 42 mm breit und 9,7 mm tief, Wand bis Vorderkante 79 mm.
-Nur aus Fotos: siehe „Vor Platte 2 und 5 nachmessen“.
+Am Regal gemessen: Innenbreite 665 mm, Rundstange Ø 25 mm, Rückwand bis Stange 54 mm, Bodenkante vorn 18,8 mm hoch und 17,5–17,85 mm breit, Vertiefung 42 mm breit und 9,7 mm tief, Wand bis Vorderkante 79 mm, Rückwand 15 mm dick, 73 mm von der Oberkante der vorderen Bodenkante bis zur Unterseite der Rundstange.
