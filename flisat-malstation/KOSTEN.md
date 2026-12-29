@@ -22,6 +22,22 @@ Für eine mögliche Etsy-Kalkulation. Stand: 29.12.2026
 
 Geschätzte Zeilen durch die Werte aus Bambu Studio ersetzen, sobald die Platten gesliced sind.
 
+## Weniger Füllung: was geht, was nicht
+
+Am 29.12.2026 gerechnet, 6 Wände, PETG. Werte sind Sicherheitsfaktoren, Ziel in Klammern. Lastfall bei Halter und Leiste: je 150 N nach vorn und nach unten, also ein Kind, das sich daran hängt.
+
+| Füllung | Halter (3) | Leiste, Mitte (3) | Leiste, Ende (3) | Trennwand (5) |
+|---|---|---|---|---|
+| 100 % | 3,8 | 3,3 | 3,8 | 8,3 |
+| 60 % | nicht gerechnet | 2,2 | 3,1 | nicht gerechnet |
+| 40 % | 2,1 | 1,9 | 2,9 | 5,9 |
+| 25 % | 1,8 | 1,6 | 2,8 | 4,9 |
+
+Gewicht laut Modell: Leiste 273 / 196 / 158 / 130 g, beide Halter zusammen 148 / – / 97 / 85 g, Trennwand 91 / – / 59 / 52 g.
+Beim Abreißen (80 N nach vorn und oben) erreicht der Halter 3,4 bei 100 %, 1,9 bei 40 % und 1,5 bei 25 %.
+
+Ergebnis: Nur die Trennwand kommt mit 40 % aus. Für eine günstige Version müssen Halter und Leiste neu konstruiert werden, zum Beispiel mit Holzleiste statt gedrucktem Kern oder mit einer Leiste, die sich bei zu starkem Zug löst.
+
 ## Fehlt noch für einen Verkaufspreis
 
 - Strom, Verschleiß am Drucker, Fehldrucke
