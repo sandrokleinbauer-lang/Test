@@ -14,14 +14,14 @@ Jede Platte wird **einmal** gedruckt.
 | Schritt | Datei | Inhalt | Filament ca. |
 |---|---|---|---|
 | 1 | `1_Probescheibe_zuerst_drucken.3mf` | 5-mm-Scheibe vom Halter | 23 g |
-| – | **Am Regal testen**, siehe unten | | |
-| 2 | `2_Halter_und_Fingerschutz.3mf` | 2 Halter, 2 Fingerschutzplatten | 138 g |
+| – | **Am Regal testen und zwei Maße prüfen**, siehe unten | | |
+| 2 | `2_Halter_und_Fingerschutz.3mf` | linker und rechter Halter, 2 Fingerschutzplatten | 162 g |
 | 3 | `3_Abreissleiste.3mf` | 1 Abreißleiste, liegt diagonal | 273 g |
-| 4 | `4_Stiftebecher.3mf` | 3 Becher | 240 g |
-| – | **Papphülse der Rolle innen messen** | | |
-| 5 | `5_SPAETER_erst_Rolle_messen_Rollenlager_Trennwand.3mf` | 2 Rollenlager, 1 Trennwand | 124 g |
+| 4 | `4_Stiftebecher.3mf` | 3 Becher, je 105,5 mm breit | 248 g |
+| 5 | `5_Trennwand.3mf` | 1 Trennwand mit Klemmring | 92 g |
 
-In `export/` liegt jedes Teil einzeln als STL (schon richtig gedreht) und als STEP. `SPAETER_Rollenlager_2x` zweimal drucken, alles andere einmal.
+In `export/` liegt jedes Teil einzeln als STL (schon richtig gedreht) und als STEP, die Probescheibe nur als STL. Alles einmal drucken.
+Die beiden Halter sind verschieden: Der linke hat oben einen Pfosten, er ist der linke Anschlag für die Rolle.
 
 ![Druckplatten](druckplatten.png)
 
@@ -34,13 +34,20 @@ Von vorn über die Bodenkante schieben, einmal links und einmal in der Mitte.
 
 Zu stramm oder zu locker: nicht weiterdrucken, erst das Maß im Modell anpassen.
 
-### Platte 5 wartet auf die Rolle
+### Vor Platte 2 und 5 nachmessen
 
-| Papphülse innen | Was tun |
-|---|---|
-| 29–40 mm | Maß im Modell eintragen, neu ausgeben, drucken. Die Datei hier ist für **30 mm** gezeichnet. |
-| 26–28 mm | Rollenlager müssen geändert werden |
-| unter 26 mm | Passt nicht auf die 25-mm-Rundstange. Andere Rolle oder dünnere Stange nehmen, dann auch die Trennwand anpassen. |
+Diese zwei Maße stammen nur aus Fotos. Weicht eins um mehr als 1 mm ab, erst das Modell anpassen.
+
+| Maß | Im Modell | Betrifft |
+|---|---|---|
+| Oberkante der vorderen Bodenkante bis Unterseite der Rundstange | 73,7 mm | linker Halter |
+| Dicke der Rückwand | 15 mm | Trennwand |
+
+### Papierrolle
+
+Die Rolle läuft direkt auf der Rundstange, ohne Rollenlager und ohne Bremse. Am Regal ausprobiert: Innenmaß gut 26 mm, passt und bleibt stehen.
+Neue Rollen brauchen eine Papphülse mit mindestens 26 mm Innenmaß und dürfen höchstens 30 cm breit sein.
+Rechts stoppt der Klemmring der Trennwand die Rolle, links der Pfosten am Halter. Dazwischen hat sie 2 mm Spiel.
 
 ## Sonst noch nötig
 
@@ -70,7 +77,7 @@ Die Werte stecken in den 3MF-Dateien. Bitte vor dem Slicen prüfen, denn ohne si
 | Teil | Wandschleifen (Wall loops) | Fülldichte (Sparse infill density) | Schichthöhe |
 |---|---|---|---|
 | **Halter, Abreißleiste, Trennwand**, Probescheibe | **6** | **100 %** | 0,2 mm |
-| Fingerschutz, Rollenlager | 4 | 20 % | 0,2 mm |
+| Fingerschutz | 4 | 20 % | 0,2 mm |
 | Stiftebecher | 3 | 15 % | 0,2 mm |
 
 ### Weitere Abweichungen vom Profil
@@ -104,6 +111,7 @@ Alle Festigkeitswerte sind berechnet, gebaut und belastet wurde noch nichts. Vor
 - **Die Leiste ist kein Haltegriff.** Das Kind darf sich nicht daran hochziehen. Tut es das, die Leiste abnehmen.
 - **Traglast:** Laut Suchergebnissen gibt IKEA für das Regal 5 kg an, bitte in der IKEA-Anleitung prüfen. Die Malstation wiegt davon schon etwa 2,5 kg.
 - **Zugprobe:** Vor dem ersten Benutzen langsam bis etwa 25 kg an der Leiste ziehen, nach unten und nach vorn. Kind aus dem Raum, Tisch leer, nicht unter dem Regal stehen. Danach Wandschrauben, Dübel und die Fugen zwischen Boden und Seitenteilen prüfen.
+- **Abnehmen der Leiste:** Immer zuerst die Rundstange herausnehmen, der Pfosten am linken Halter greift hinter sie.
 - **Schwächster Punkt:** Zieht jemand mit gut 21 kg an der Unterkante eines Halters nach vorn, bleibt rechnerisch nur Faktor 1,9 (Ziel 3). Ein schlecht gedruckter Halter könnte schon bei etwa 13 kg brechen.
 - **Kleine Schrauben** und Stiftkappen sind verschluckbar, außer Reichweite aufheben.
 - Alle Kanten und Zähne nach dem Druck glatt schleifen. Teile mit Rissen sofort ersetzen.
@@ -111,4 +119,4 @@ Alle Festigkeitswerte sind berechnet, gebaut und belastet wurde noch nichts. Vor
 ## Maße
 
 Am Regal gemessen: Innenbreite 665 mm, Rundstange Ø 25 mm, Rückwand bis Stange 54 mm, Bodenkante vorn 18,8 mm hoch und 17,5–17,85 mm breit, Vertiefung 42 mm breit und 9,7 mm tief, Wand bis Vorderkante 79 mm.
-Nur aus Fotos: Rückwand 15 mm dick, 74,5 mm von der Oberkante der vorderen Bodenkante bis zur Unterseite der Rundstange. **Vor Platte 5 nachmessen.**
+Nur aus Fotos: siehe „Vor Platte 2 und 5 nachmessen“.
