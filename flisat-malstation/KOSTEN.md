@@ -14,7 +14,7 @@ Für eine mögliche Etsy-Kalkulation. Stand: 29.12.2026
 
 ## So sind die Werte entstanden
 
-- **Bambu Studio, Datei 2:** Slicing-Ergebnis vom 29.12.2026: 154,43 g, 51,37 m, Kosten 2,16, Gesamtzeit 3 h 44 min (davon 7 min Vorbereitung), kein Filamentwechsel. Zuordnung nach Gewicht, der Screenshot nennt die Datei nicht.
+- **Bambu Studio, Datei 2:** Slicing-Ergebnis vom 29.12.2026: 154,43 g, 51,37 m, Kosten 2,16, Gesamtzeit 3 h 44 min (davon 7 min Vorbereitung), kein Filamentwechsel. Halter und Fingerschutz, so bestätigt.
 - **Bambu Studio, Abreißleiste:** Slicing-Ergebnis vom 29.12.2026: 253,97 g, 84,47 m, Kosten 3,55, Gesamtzeit 5 h 5 min (davon 7 min Vorbereitung), kein Filamentwechsel. Der Screenshot nennt das Teil nicht. Gewicht und Material passen zur Abreißleiste.
 - **Geschätzt:** Gewicht aus dem 3D-Modell, mal 13,98 € pro kg. Dieser Preis ergibt sich aus dem Slicing-Ergebnis (3,55 / 253,97 g). Bambu Studio zeigt keine Währung an, Euro ist angenommen.
 - Für die PLA-Becher ist derselbe Kilopreis angesetzt, ihr echter Preis fehlt noch.
