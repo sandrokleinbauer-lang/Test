@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="de.bagger.abenteuer" android:versionCode="1" android:versionName="1.0" android:installLocation="auto">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="de.bagger.abenteuer" android:versionCode="2" android:versionName="2.0" android:installLocation="auto">
   <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29"/>
   <!-- Nur noetig, damit die WebView https-Adressen annimmt; geladen wird ausschliesslich aus der App (Spiel.datei). -->
   <uses-permission android:name="android.permission.INTERNET"/>

@@ -2,7 +2,7 @@
 var Snd = (function () {
   'use strict';
   var C, mg, sg, buf = {}, cur = null, want = null, timer = 0, mus = true, sfx = true, motor, last = {}, base = '', nutN = 0, nutT = 0;
-  var FX = 'jump jump2 nut0 nut1 nut2 nut3 nut4 nut5 star power land slam dig sand scrape crate rock crack boing bonk hurt die check ui ok back mole cone splash balloon horn honk fanfare motor'.split(' ');
+  var FX = 'jump jump2 nut0 nut1 nut2 nut3 nut4 nut5 star power land slam dig sand scrape crate rock crack boing bonk hurt die check ui ok back mole cone splash balloon horn honk fanfare motor mutate key combo gunshot whirl roll kick boom block brick bossin bosshit launch pfiff zip pipe jetp kling rev bye bagger mega shrink demut'.split(' ');
   function get(u, cb) { var emb = window.EMBED && window.EMBED[u]; if (emb) { var s = atob(emb.split(',')[1]), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); cb(a.buffer); return; } var x = new XMLHttpRequest(); x.open('GET', base + u); x.responseType = 'arraybuffer'; x.onload = function () { if (x.response && x.response.byteLength) cb(x.response); }; x.onerror = function () { }; x.send(); }
   function load(k, u) { get(u, function (b) { try { C.decodeAudioData(b, function (d) { buf[k] = d; if (want === k) music(k); if (k === 'motor') startMotor(); }, function () { }); } catch (e) { } }); }
   function init() {
@@ -21,6 +21,7 @@ var Snd = (function () {
   }
   function startMotor() { if (motor || !buf.motor) return; motor = { s: C.createBufferSource(), g: C.createGain() }; motor.s.buffer = buf.motor; motor.s.loop = true; motor.g.gain.value = 0; motor.s.connect(motor.g); motor.g.connect(sg); motor.s.start(); }
   function engine(v) { if (!motor) return; motor.g.gain.setTargetAtTime(v < 0 ? 0 : .05 + .13 * v, C.currentTime, .12); motor.s.playbackRate.setTargetAtTime(.8 + .75 * Math.max(0, v), C.currentTime, .15); }
-  return { init: init, unlock: unlock, play: play, nut: nut, music: music, engine: engine, duck: function (x) { if (C) mg.gain.setTargetAtTime(mus ? (x ? .16 : .5) : 0, C.currentTime, .2); }, pause: function () { if (C && C.state === 'running') C.suspend(); }, resume: unlock,
+  function pre(k) { if (C && !buf[k] && !buf['_' + k]) { buf['_' + k] = 1; load(k, 'audio/' + k + '.mp3'); } }
+  return { init: init, pre: pre, unlock: unlock, play: play, nut: nut, music: music, engine: engine, duck: function (x) { if (C) mg.gain.setTargetAtTime(mus ? (x ? .16 : .5) : 0, C.currentTime, .2); }, pause: function () { if (C && C.state === 'running') C.suspend(); }, resume: unlock,
     setMusic: function (b) { mus = b; if (C) mg.gain.setTargetAtTime(b ? .5 : 0, C.currentTime, .1); }, setSfx: function (b) { sfx = b; if (C) sg.gain.setTargetAtTime(b ? .8 : 0, C.currentTime, .05); }, state: function () { return C ? C.state : 'none'; }, loaded: function () { return Object.keys(buf).length; } };
 })();

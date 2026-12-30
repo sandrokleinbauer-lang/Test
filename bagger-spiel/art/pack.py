@@ -69,13 +69,21 @@ for t, (hz, kf, km) in HZ.items():
 J = json.load(open(f'{rig}/rig.json')); SC = J['scale']; L = []; P = {}
 def rp(n, im=None, key=None): im = im or Image.open(f'{rig}/{n}.png').convert('RGBA'); x, y, w, h = J['parts'][n]; k = key or n; P[k] = [x, y, round(w / im.width, 5), round(h / im.height, 5)]; return (k, im, 0, 0, 1)
 hm, ox, oy, px = load('helmet'); hm, ox, oy = trim(hm, ox, oy)
-hero = [rp(n) for n in ['head', 'head_blink', 'head_happy', 'body', 'stick', 'bucket'] + [f'track{i}' for i in range(6)]] + [('helmet', spread(hm), ox, oy, px)]
+hero = [rp(n) for n in ['head', 'head_blink', 'head_happy', 'body', 'chassis', 'stick', 'bucket'] + [f'track{i}' for i in range(6)]] + [('helmet', spread(hm), ox, oy, px)]
 A['hero'] = pack('hero', hero, [(1024, 1024), (1024, 2048)])
 def paint(im, hue, sat, val):
     a = np.asarray(im).astype(np.float32) / 255; h, s, v = [np.zeros(a.shape[:2]) for _ in range(3)]; mx = a[..., :3].max(-1); mn = a[..., :3].min(-1); d = mx - mn + 1e-6; r, g, b = a[..., 0], a[..., 1], a[..., 2]
     h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) * 60; s = d / (mx + 1e-6); w = np.clip((h - 29) / 5, 0, 1) * np.clip((62 - h) / 5, 0, 1) * np.clip((s - .42) / .15, 0, 1) * np.clip((mx - .22) / .1, 0, 1)
     v2 = np.clip(mx * val, 0, 1); s2 = np.clip(s * sat, 0, 1); hh = hue / 60; c = v2 * s2; x = c * (1 - abs(hh % 2 - 1)); q = v2 - c; t = [(c, x, 0), (x, c, 0), (0, c, x), (0, x, c), (x, 0, c), (c, 0, x)][int(hh) % 6]; n = np.dstack([np.broadcast_to(z + q, mx.shape) for z in t]); a[..., :3] = a[..., :3] * (1 - w[..., None]) + n * w[..., None]; return Image.fromarray((a * 255).round().astype(np.uint8))
-for nme, hsv in {'rot': (2, 1.0, .92), 'blau': (212, .95, .95), 'gruen': (128, .85, .78), 'pink': (328, .72, 1.0), 'lila': (272, .75, .9)}.items():
-    A['p_' + nme] = pack('p_' + nme, [(f'{n}', paint(Image.open(f'{rig}/{n}.png').convert('RGBA'), *hsv), 0, 0, 1) for n in ('body', 'stick', 'bucket')], [(512, 512), (512, 1024)])
-open(f'{out}/atlas.js', 'w').write('var ATLAS=' + json.dumps(A, separators=(',', ':')) + ';\nvar BGCOL=' + json.dumps(BG) + ';\nvar RIG=' + json.dumps({'parts': P, 'piv': J['pivots']}, separators=(',', ':')) + ';\n')
+for nme, hsv in {'rot': (2, 1.0, .92), 'blau': (212, .95, .95), 'gruen': (128, .85, .78), 'pink': (328, .72, 1.0), 'lila': (272, .75, .9), 'rost': (17, .80, .56)}.items():
+    A['p_' + nme] = pack('p_' + nme, [(f'{n}', paint(Image.open(f'{rig}/{n}.png').convert('RGBA'), *hsv), 0, 0, 1) for n in ('chassis' if nme == 'rost' else 'body', 'chassis', 'stick', 'bucket')[0 if nme != 'rost' else 1:]], [(512, 512), (1024, 512), (512, 1024)])
+# Version 2: Objekte, Figur zu Fuss, Bosse
+EX = ['paket', 'qblk', 'mblk', 'ublk', 'ziegel', 'can_gun', 'can_arm', 'can_jet', 'can_mega', 'key', 'gun', 'jet', 'kan_r', 'kan_b', 'rohr', 'turbo', 'haken', 'mast', 'robo0', 'robo1', 'bill', 'billgun', 'clod', 'kreisel']
+A['extra'] = pack('extra', [it(n) for n in EX], [(1024, 1024), (2048, 1024), (2048, 2048)])
+KID = {}; kd = os.path.join(os.path.dirname(rnd.rstrip('/')) or '.', 'kid'); L = []
+for f in sorted(glob.glob(f'{kd}/k_*.png')):
+    n = os.path.basename(f)[:-4]; x0, y1, px, nx, ny, hh = [float(v) for v in open(f'{kd}/{n}.txt').read().split()]; im, ox, oy = trim(Image.open(f).convert('RGBA'), -x0 * px, y1 * px); L.append((n, spread(im), ox, oy, px)); KID[n] = [round(nx, 3), round(ny, 3), hh]
+A['kid'] = pack('kid', L, [(1024, 1024), (2048, 1024)])
+for b, ns in {'king': ['king', 'king_x'], 'walze': ['walze', 'walze_x', 'walzrad'], 'golem': ['golem', 'golem_x', 'faust'], 'rost': ['augen', 'augen_x']}.items(): A['b_' + b] = pack('b_' + b, [it(n) for n in ns], [(512, 512), (1024, 512), (1024, 1024)])
+open(f'{out}/atlas.js', 'w').write('var ATLAS=' + json.dumps(A, separators=(',', ':')) + ';\nvar BGCOL=' + json.dumps(BG) + ';\nvar RIG=' + json.dumps({'parts': P, 'piv': J['pivots'], 'kid': KID}, separators=(',', ':')) + ';\n')
 [j.result() for j in JOBS]

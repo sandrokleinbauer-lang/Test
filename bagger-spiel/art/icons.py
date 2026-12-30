@@ -19,7 +19,11 @@ def back(w, h, sc, x0, y1, y2):
     return im
 def text(im, xy, s, size, col, st): d = ImageDraw.Draw(im); f = ImageFont.truetype('/tmp/titan.ttf', size); d.text((xy[0], xy[1] + st * .9), s, font=f, fill=(35, 38, 47), stroke_width=st, stroke_fill=(35, 38, 47)); d.text(xy, s, font=f, fill=col, stroke_width=st, stroke_fill=(35, 38, 47))
 def sh(im, x, y, w): o = Image.new('RGBA', im.size); ImageDraw.Draw(o).ellipse((x - w, y - w * .13, x + w, y + w * .13), fill=(20, 40, 20, 130)); im.alpha_composite(o.filter(ImageFilter.GaussianBlur(w * .07)))
-L = Image.new('RGBA', (1320, 664)); text(L, (40, 40), 'Bagger', 300, (255, 194, 26), 22); text(L, (52, 352), 'Abenteuer', 208, (255, 255, 255), 18); L = L.rotate(3, Image.BICUBIC, translate=(0, 10)); os.makedirs(res + '/../../../art/ui', exist_ok=True); L.resize((990, 498), Image.LANCZOS).save(res + '/../../../art/ui/logo.webp', quality=92)
+NF = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'privat/name.txt'); NM = open(NF, encoding='utf8').read().strip() if os.path.exists(NF) else ''; NM = NM + ('’' if NM[-1:] in 'sxzß' else 's') if NM else ''
+L = Image.new('RGBA', (1320, 664))
+if NM: text(L, (48, 18), NM, 170, (255, 122, 31), 17); text(L, (40, 170), 'Bagger', 270, (255, 194, 26), 21); text(L, (52, 440), 'Abenteuer', 168, (255, 255, 255), 16)
+else: text(L, (40, 40), 'Bagger', 300, (255, 194, 26), 22); text(L, (52, 352), 'Abenteuer', 208, (255, 255, 255), 18)
+L = L.rotate(3, Image.BICUBIC, translate=(0, 10)); os.makedirs(res + '/../../../art/ui', exist_ok=True); L.resize((990, 498), Image.LANCZOS).save(res + '/../../../art/ui/logo.webp', quality=92)
 S = 2; b = back(640 * S, 360 * S, .75, 215, 640, 800); sh(b, 470 * S, 335 * S, 130 * S); h = hero(322 * S); b.alpha_composite(h, (345 * S, 22 * S)); text(b, (24 * S, 80 * S), 'Bagger', 88 * S, (255, 194, 26), 7 * S); text(b, (28 * S, 176 * S), 'Abenteuer', 56 * S, (255, 255, 255), 6 * S); b.convert('RGB').resize((640, 360), Image.LANCZOS).save(f'{res}/banner.png')
 i = back(1024, 1024, 1.0, 640, 880, 1090); sh(i, 520, 960, 380); h = hero(930); i.alpha_composite(h, (90, 45)); m = Image.new('L', (1024, 1024)); ImageDraw.Draw(m).rounded_rectangle((0, 0, 1023, 1023), 200, fill=255); i.putalpha(m); i.resize((320, 320), Image.LANCZOS).save(f'{res}/icon.png')
 st = Image.new('RGB', (1280, 720), (29, 36, 48)); d = ImageDraw.Draw(st)

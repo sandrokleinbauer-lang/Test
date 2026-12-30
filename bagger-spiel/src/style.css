@@ -15,8 +15,8 @@ button.big.sel{background:#ff7a1f}
 button:active{transform:translateY(.2rem)}
 h1{font-family:Titan,Fred,sans-serif;font-weight:400;font-size:3rem;line-height:1.1;color:#fff;text-shadow:0 .22rem 0 #23262f,0 .5rem 1rem rgba(0,0,0,.35);letter-spacing:.01em}
 .nut{display:inline-block;width:2.1rem;height:2.1rem;background:url(ui/nut.webp) center/contain no-repeat;vertical-align:-.45rem}
-#logo{position:absolute;left:2.6rem;top:1.4rem;width:33rem;height:16.6rem;background:url(ui/logo.webp) left top/contain no-repeat;text-indent:-200rem;overflow:hidden}
-#title nav{position:absolute;left:4rem;top:18.6rem;width:27rem}
+#logo{position:absolute;left:2.6rem;top:.9rem;width:33rem;height:16.6rem;background:url(ui/logo.webp) left top/contain no-repeat;text-indent:-200rem;overflow:hidden}
+#title nav{position:absolute;left:4rem;top:18.9rem;width:27rem}
 #title nav button{margin-bottom:1.05rem;min-width:19rem;text-align:left}
 #title nav .big{font-size:2.6rem;text-align:center}
 #b-mode{width:27rem;display:block;position:relative;padding-top:.75rem;padding-bottom:.75rem}
@@ -34,6 +34,15 @@ h1{font-family:Titan,Fred,sans-serif;font-weight:400;font-size:3rem;line-height:
 #hstars i,#r-stars i{display:inline-block;width:2.8rem;height:2.8rem;margin-right:.2rem;background:url(ui/star.webp) center/contain no-repeat;filter:grayscale(1) brightness(.45);opacity:.6}
 #hstars i.on,#r-stars i.on{filter:none;opacity:1;animation:pop .5s}
 @keyframes pop{0%{transform:scale(.2)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+#muts{margin-left:1.2rem;display:flex;align-items:center}
+#muts i{width:2.7rem;height:3.4rem;margin-right:.35rem;background:center/contain no-repeat;animation:pop .5s}
+#muts .gun{background-image:url(ui/can_gun.webp)}#muts .arm{background-image:url(ui/can_arm.webp)}#muts .jet{background-image:url(ui/can_jet.webp)}#muts .mega{background-image:url(ui/can_mega.webp)}
+#muts s{width:6rem;height:.9rem;border-radius:1rem;border:.18rem solid #fff;background:rgba(25,30,45,.55);overflow:hidden}
+#muts s u{display:block;height:100%;background:#35d05a;transform-origin:0 0}
+#boss{position:absolute;left:50%;top:5.6rem;width:34rem;margin-left:-17rem;text-align:center}
+#boss b{font-family:Titan,Fred,sans-serif;font-weight:400;font-size:1.7rem;color:#fff;text-shadow:0 .16rem 0 #23262f,0 0 .5rem rgba(0,0,0,.6)}
+#boss u{display:block;height:1.5rem;border-radius:1rem;border:.24rem solid #fff;background:rgba(25,30,45,.65);overflow:hidden;margin-top:.2rem}
+#boss i{display:block;height:100%;background:#e3322b;transform-origin:0 0;transition:transform .25s}
 #prog{margin-left:auto;width:17rem;height:.9rem;border-radius:1rem;background:rgba(25,30,45,.55);border:.18rem solid #fff;position:relative}
 #prog u{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 0;transform:scaleX(0);background:#ffc21a;border-radius:1rem}
 #prog em{position:absolute;right:-1.4rem;top:-1.35rem;width:3.4rem;height:2.6rem;background:url(ui/truck.webp) center/contain no-repeat}
@@ -83,7 +92,7 @@ h1{font-family:Titan,Fred,sans-serif;font-weight:400;font-size:3rem;line-height:
 #wipe div{background:#fff;border:.45rem solid #23262f;border-radius:1.6rem;padding:1.2rem 2.4rem;font-size:1.9rem;text-align:center}
 #wipe u{display:block;height:1rem;border-radius:1rem;background:#dfe3ea;margin-top:.8rem;overflow:hidden}
 #wipe i{display:block;height:100%;width:100%;background:#ff7a1f;transform-origin:0 0;transform:scaleX(.04)}
-@media(prefers-reduced-motion:reduce){#hstars i.on,#r-stars i.on{animation:none}}
+@media(prefers-reduced-motion:reduce){#muts i,#hstars i.on,#r-stars i.on{animation:none}}
 /* Handy: Hinweis oben, damit er nicht unter den Knoepfen liegt */
 .finger #hint{bottom:auto;top:6rem}
 .dreh{position:absolute;top:0;margin:0;transform-origin:0 0;transform:rotate(90deg)}

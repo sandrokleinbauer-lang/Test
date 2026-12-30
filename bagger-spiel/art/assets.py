@@ -365,6 +365,7 @@ def rollrock(): rock(mat('#b5663f', .8, bump=.5, scale=5, var=.14), (0, 0, .72),
 if __name__ == '__main__':
     import decor
     decor.reg_all(A, reg)
+    import v2; v2.reg_all(A, reg)
     i, n = int(sys.argv[1]), int(sys.argv[2]); names = sys.argv[3:]; L = [k for k in A if not names or any(k == x or (x.endswith('*') and k.startswith(x[:-1])) for x in names)]
     L = [k for k in L if os.environ.get('FORCE') or not os.path.exists(f'{OUT}/{k}.png')]
     for k in L[i::n]:

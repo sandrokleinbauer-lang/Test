@@ -1,0 +1,16 @@
+// Filmstreifen: node film.js <ziel.png> <szenen.json>. Szene: {n,lv,x,form,mut,easy,pre,js,seq:[[bilder,'tasten']],cols,every,crop}
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'); const W = path.join(__dirname, '../dist/web'), MT = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', wav: 'audio/wav', mp3: 'audio/mpeg', woff2: 'font/woff2' };
+(async () => {
+  const srv = http.createServer((q, r) => { const f = path.join(W, q.url === '/' ? 'index.html' : q.url.split('?')[0]); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MT[f.split('.').pop()] }); fs.createReadStream(f).pipe(r); }).listen(0);
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 960, height: 540 } }); p.on('pageerror', e => console.log('FEHLER', e.message, (e.stack || '').split('\n')[1]));
+  await p.goto(`http://localhost:${srv.address().port}/#test`); await p.waitForFunction(() => window.App && App.scr === 'title', null, { timeout: 30000 }); const all = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+  for (const s of all) {
+    await p.evaluate(s => { window.FREEZE = 0; App.save.easy = !!s.easy; App.save.c = {}; App.save.c[s.lv] = { f: s.form, m: s.mut, l: s.mut && Object.keys(s.mut).pop() }; App.start(s.lv); }, s); await p.waitForFunction(n => App.scr === 'play' && App.world.L.name === Levels[n].name, s.lv); await p.waitForTimeout(700);
+    const u = await p.evaluate(s => {
+      window.FREEZE = 1; const w = App.world, c = document.getElementById('c'), cols = s.cols || 6, ev = s.every || 5, cr = s.crop || [0, 0, 1, 1], cw = s.w || 320, ch = Math.round(cw * (cr[3] * c.height) / (cr[2] * c.width)); w.p.form = s.form ? 1 : 0; if (s.mut) Object.assign(w.p.mut, s.mut); w.p.x = s.x; w.p.y = w.gh(s.x) + (s.y || 0); w.p.vy = 0; w.p.gr = !s.y; w.p.inv = 0; w.cut = true; if (s.js) (0, eval)(s.js); for (let i = 0; i < (s.pre || 1); i++) App.tick(1 / 60);
+      const shots = []; let k = 0; for (const [n, keys] of s.seq) { const K = (keys || '').split('+').filter(Boolean); ['left', 'right', 'ok', 'down', 'dig'].forEach(q => Input.set(q, K.includes(q), 'pad')); for (let i = 0; i < n; i++) { App.tick(1 / 60); if (k++ % ev === 0) { const o = document.createElement('canvas'); o.width = cw; o.height = ch; o.getContext('2d').drawImage(c, cr[0] * c.width, cr[1] * c.height, cr[2] * c.width, cr[3] * c.height, 0, 0, cw, ch); shots.push(o); } } } ['left', 'right', 'ok', 'down', 'dig'].forEach(q => Input.set(q, false, 'pad'));
+      const o = document.createElement('canvas'); o.width = cw * cols; o.height = ch * Math.ceil(shots.length / cols); const g = o.getContext('2d'); shots.forEach((q, i) => g.drawImage(q, cw * (i % cols), ch * Math.floor(i / cols))); g.font = 'bold 22px sans-serif'; g.fillStyle = '#000'; g.fillText(s.n, 9, 25); g.fillStyle = '#fff'; g.fillText(s.n, 7, 23); return o.toDataURL('image/jpeg', .88);
+    }, s); fs.writeFileSync(process.argv[2].replace('%', s.n), Buffer.from(u.split(',')[1], 'base64'));
+  }
+  await b.close(); srv.close();
+})().catch(e => { console.log(e.message); process.exit(1); });

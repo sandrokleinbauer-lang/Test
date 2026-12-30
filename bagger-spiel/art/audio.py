@@ -92,6 +92,12 @@ def musik():
     # Winter: Jingle Bells (1857) + eigener Teil
     s = Song(118, 24); J = 'E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:.5 E5:4 F5 F5 F5:1.5 F5:.5 F5 E5 E5 E5:.5 E5:.5 E5 D5 D5 E5 D5:2 G5:2 E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:.5 E5:4 F5 F5 F5:1.5 F5:.5 F5 E5 E5 E5:.5 E5:.5 G5 G5 F5 D5 C5:4'
     s.mel(glock, J, 0, .55, .1); s.mel(marimba, J, 0, .5, -.1); s.mel(flute, 'G5:2 E5:2 C6:3 B5 A5:2 F5:2 G5:4 F5:2 A5:2 G5:2 E5:2 D5:2 E5:1 F5:1 G5:4'.replace(':1 ', ' '), 64, .45, .1); s.comp('C C C C F C D7 G C C C C F C G C C Am F C F C Dm G', 0, 'w', .34, .5); s.comp('C C C C F C D7 G C C C C F C G C C Am F C F C Dm G', 0, 'off', .16, 0); s.drums(0, 96, 'bells'); s.save('m_w')
+    # Boss: treibend, a-Moll, eigene Melodie
+    s = Song(148, 16); m = 'A4:.5 A4:.5 C5:.5 A4:.5 E5 D5:.5 C5:.5 | B4:.5 C5:.5 D5:.5 B4:.5 E4 - | A4:.5 A4:.5 C5:.5 A4:.5 F5 E5:.5 D5:.5 | E5:.5 F5:.5 E5:.5 D5:.5 E5 - |'.replace('|', ''); n = 'A5:1.5 G5:.5 F5 E5 F5:1.5 E5:.5 D5 C5 B4:.5 C5:.5 D5:.5 E5:.5 F5 G#4 A4:3 - A5:1.5 G5:.5 F5 E5 F5:1.5 E5:.5 D5 C5 E5:.5 D5:.5 C5:.5 B4:.5 C5 B4 A4:3 -'
+    s.mel(marimba, m, 0, .8, .1, 0, -12); s.mel(marimba, m, 16, .8, .1, 0, -12); s.mel(pluck, m, 16, .5, -.2, 1); s.mel(marimba, n, 32, .75); s.mel(flute, n, 32, .4, .2); s.comp('Am Em Dm E7 Am Em Dm E7 Dm Am E7 Am Dm Am E7 Am', 0, 'off', .26, .7, tuba); s.drums(0, 64, 'pop'); s.drums(0, 64, 'work'); s.save('m_boss')
+    # Mega: kurze, ueberdrehte Schleife
+    s = Song(168, 4); m = 'C5:.5 E5:.5 G5:.5 E5:.5 C6:.5 G5:.5 E5:.5 G5:.5 D5:.5 F5:.5 A5:.5 F5:.5 D6:.5 A5:.5 F5:.5 A5:.5 E5:.5 G5:.5 B5:.5 G5:.5 E6:.5 B5:.5 G5:.5 B5:.5 F5:.5 A5:.5 C6:.5 A5:.5 G5:.5 B5:.5 D6:.5 B5:.5'
+    s.mel(marimba, m, 0, .8, .1); s.mel(glock, m, 0, .28, -.2, 1); s.comp('C Dm Em G', 0, 'off', .28, .7, tuba); s.drums(0, 16, 'pop'); s.save('m_mega')
     open(f'{out}/len.js', 'w').write('var MUSLEN=' + repr({k: round(v, 5) for k, v in LEN.items()}) + ';\n')
 def fx():
     F = {}; SW = lambda f0, f1, d, k=1: np.sin(2 * np.pi * np.cumsum(f0 + (f1 - f0) * (T(d) / d) ** k) / SR)
@@ -127,6 +133,33 @@ def fx():
         for n in ns: u, v = tuba(mid(n), 1.0 if b > 1.4 else .3) * .5, marimba(mid(n + 12), .5) * .5; x = np.zeros(max(len(u), len(v))); x[:len(u)] += u; x[:len(v)] += v; a = int(b * SR); o[a:a + len(x)] += x * .55
     for i, n in enumerate((84, 88, 91, 96, 100)): x = glock(mid(n), 1); a = int((1.5 + i * .08) * SR); o[a:a + len(x)] += x * .3
     F['fanfare'] = o * .8
+    # ---- Version 2
+    def lay(d, *xs):
+        o = np.zeros(int(d * SR))
+        for at_, x in xs: a = int(at_ * SR); x = x[:len(o) - a]; o[a:a + len(x)] += x
+        return o
+    F['mutate'] = lay(1.0, *[(i * .045, (lambda t, f: np.sin(2 * np.pi * f * t + 2.2 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t * 14)) * np.exp(-t * 11) * env(len(t)))(T(.2), mid(n)) * .5) for i, n in enumerate((55, 62, 59, 66, 62, 69, 66, 73, 69, 76, 73, 80, 79, 86))])
+    F['key'] = seq(glock, [79, 84, 91, 96], .05, .7)[:int(.8 * SR)]; F['combo'] = seq(marimba, [76, 83], .045, .8)[:int(.35 * SR)]
+    t = T(.2); F['gunshot'] = (SW(1150, 170, .2, .5) * np.exp(-t * 16) + .35 * noise(.2, 3) * np.exp(-t * 30) + .5 * np.sin(2 * np.pi * 95 * t) * np.exp(-t * 22)) * .7
+    t = T(.5); F['whirl'] = noise(.5, 5) * (.45 + .55 * np.sin(2 * np.pi * 15 * t) ** 2) * np.sin(np.pi * t / .5) * .55 + .12 * SW(240, 620, .5) * np.sin(np.pi * t / .5)
+    t = T(.3); F['roll'] = noise(.3, 6) * np.sin(np.pi * t / .3) ** 1.5 * .5 + .2 * SW(520, 210, .3) * np.sin(np.pi * t / .3)
+    t = T(.22); F['kick'] = (SW(260, 70, .22, .4) * np.exp(-t * 18) + .5 * noise(.22, 2) * np.exp(-t * 60)) * .9
+    t = T(1.3); F['boom'] = (.8 * noise(1.3, 30) * np.exp(-t * 3.6) + .4 * noise(1.3, 7) * np.exp(-t * 8) + .9 * SW(110, 30, 1.3, .4) * np.exp(-t * 4)) * .95
+    t = T(.12); F['block'] = (SW(420, 880, .12) * np.exp(-t * 18) + .5 * np.sin(2 * np.pi * 240 * t) * np.exp(-t * 40)) * .7
+    t = T(.4); F['brick'] = (.5 * noise(.4, 4) * np.exp(-t * 15) + .35 * noise(.4, 12) * np.exp(-t * 9)) * .85 + .3 * np.sin(2 * np.pi * 130 * t) * np.exp(-t * 20)
+    F['bossin'] = lay(1.9, (0, tuba(mid(38), .28) * 1.2), (.3, tuba(mid(38), .28) * 1.2), (.6, tuba(mid(38), 1.3) * 1.2 + tuba(mid(44), 1.3) + tuba(mid(50), 1.3) * .6)) * .8
+    t = T(.45); F['bosshit'] = (np.sin(2 * np.pi * np.cumsum(330 - 210 * t / .45 + 60 * np.sin(2 * np.pi * 24 * t)) / SR) * np.exp(-t * 8) + .6 * noise(.45, 9) * np.exp(-t * 16) + .5 * np.sin(2 * np.pi * 70 * t) * np.exp(-t * 14)) * .8
+    t = T(.7); F['launch'] = (.9 * noise(.7, 24) * np.exp(-t * 9) + SW(130, 40, .7, .4) * np.exp(-t * 8)) * .7 + .28 * SW(380, 1300, .7, .6) * np.sin(np.pi * t / .7)
+    t = T(.9); F['pfiff'] = np.sin(2 * np.pi * np.cumsum(520 + 700 * np.sin(np.pi * np.minimum(1, t / .8)) ** 1.4 + 12 * np.sin(2 * np.pi * 7 * t)) / SR) * np.sin(np.pi * t / .9) ** .6 * .38
+    t = T(.8); F['zip'] = (np.sign(np.sin(2 * np.pi * np.cumsum(60 + 150 * t / .8) / SR)) * .12 + .3 * hp(noise(.8, 2)) * (.5 + .5 * np.sin(2 * np.pi * np.cumsum(20 + 60 * t) / SR))) * np.sin(np.pi * t / .8) * .8
+    F['pipe'] = lay(.6, *[(i * .13, (lambda t: SW(300 - i * 40, 90, .12) * np.exp(-t * 12))(T(.12)) * .8) for i in range(4)])
+    t = T(.13); F['jetp'] = noise(.13, 8) * np.sin(np.pi * t / .13) * .4
+    t = T(.35); F['kling'] = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((1480, .5), (2230, .3), (3350, .25))) * np.exp(-t * 13) * .6
+    def rev(d, f0, f1): t = T(d); ph = 2 * np.pi * np.cumsum(f0 + (f1 - f0) * (t / d) ** .7) / SR; return sum(np.sin(k * ph + k) / k ** .8 for k in range(1, 7)) * .3 * env(len(t), .01, .08) * (.75 + .25 * np.sin(ph / 2))
+    F['rev'] = rev(.75, 45, 150) * .9; F['bye'] = lay(1.3, (0, rev(.5, 70, 170)), (.45, horn(.12) * .5), (.62, horn(.16) * .45), (.8, rev(.5, 150, 80) * .5))
+    F['bagger'] = lay(1.5, (0, rev(.6, 40, 170) * .8), (.42, horn(.13) * .55), (.60, horn(.34) * .6), (.5, seq(glock, [72, 76, 79, 84], .06, .5)[:int(.9 * SR)]))
+    t = T(.5); F['mega'] = (np.sin(2 * np.pi * np.cumsum(70 + 160 * (t / .5) ** 2) / SR) + .4 * np.sin(4 * np.pi * np.cumsum(70 + 160 * (t / .5) ** 2) / SR)) * env(len(t), .02, .1) * .7; F['shrink'] = SW(620, 170, .5, .8) * (1 + .4 * np.sin(2 * np.pi * 18 * t)) * np.exp(-t * 3) * .5 * env(len(t))
+    t = T(.35); F['demut'] = SW(760, 210, .35, .7) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 22 * t))) * np.exp(-t * 5) * .5 * env(len(t))
     P = 44100 // 1; n = int(SR * 1.0); t = np.arange(n) / SR; b = np.zeros(n)   # Motorschnurren, exakt 1 s Schleife
     for f, a in ((28, .5), (56, .7), (84, .45), (112, .3), (168, .15)): b += a * np.sin(2 * np.pi * f * t + a * 3)
     F['motor'] = b * (.75 + .25 * np.sin(2 * np.pi * 14 * t)) * .32

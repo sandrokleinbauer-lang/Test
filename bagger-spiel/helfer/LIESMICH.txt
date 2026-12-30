@@ -12,6 +12,7 @@ Fire TV Stick (mit Fire OS)
 4. Die grüne Adresse aus dem Fenster in "Downloader" eintippen (PC und Stick im selben WLAN),
    dann "Installieren".
 5. Das Spiel liegt jetzt bei den Apps als "Bagger-Abenteuer".
+   War schon Version 1 installiert: einfach darüber installieren, der Spielstand bleibt.
 
 Steht unter "Info" eine Softwareversion, die mit 1. beginnt (Vega OS), erlaubt Amazon
 keine fremden Apps. Dann den waipu-Stick nehmen.
@@ -36,12 +37,32 @@ Oder Bagger-Abenteuer.html am PC doppelklicken und den PC per HDMI anschließen.
 
 STEUERUNG
 =========
-Leicht  (für die Kleinen): Der Bagger fährt und schaufelt allein. OK = hüpfen.
-        Man kann nicht verlieren, über Gruben tragen ihn Ballons.
-Normal: Fernbedienung: Rechts = losfahren, Links = anhalten, OK = springen
-        (zweimal = Doppelsprung), Runter = baggern oder von oben stampfen.
-Controller (PlayStation per Bluetooth): Stick/Steuerkreuz fahren, X springen,
-        Viereck baggern, L1/R1 hupen, Options Pause.
+Leicht  (für die Kleinen): Läuft, schaufelt, schießt und kämpft von allein.
+        OK = hüpfen, zweimal OK = Salto. Man kann nicht verlieren.
+
+Normal mit der Fernbedienung:
+  Rechts            loslaufen         Links          anhalten / umdrehen
+  OK                springen          2x OK          Salto (Doppelsprung)
+  Runter im Stehen  Schaufel          Runter im Lauf Purzelbaum
+  Runter in der Luft  Po-Bombe        Runter auf einer Röhre  Schatzhöhle
+  An der Wand OK    Wandsprung        3x hintereinander springen  Supersprung
+
+Auf dem Bagger ist "Runter" baggern, schießen oder wirbeln, je nach Mutation.
+Mit Raketen: OK gedrückt halten = fliegen.
+
+Controller (PlayStation per Bluetooth): Stick/Steuerkreuz laufen, X springen,
+        Viereck schaufeln/schießen, Runter Purzelbaum, L1/R1 hupen, Options Pause.
         Koppeln: SHARE/CREATE + PS-Taste gedrückt halten, bis das Licht schnell blinkt,
         dann am Stick: Einstellungen > Fernbedienungen und Bluetooth-Geräte.
 Pause:  Zurück oder Play/Pause. Vor-/Zurückspulen = Hupe.
+
+
+DER BAGGER
+==========
+Jede Welt beginnt zu Fuß. Der Bagger steckt in einem Paket: aufhauen!
+Bei einem Treffer wird man abgeworfen und der Bagger fährt weg: hinterher und aufspringen.
+Lila ?-Blöcke von unten anstoßen, darin sind Schlüssel (ruft den Bagger) und Mutationen:
+  Rot  = Kanone      Lila = Krakenarme      Blau = Raketen      Grün = Mega-Bagger (10 s)
+Rot, Lila und Blau lassen sich kombinieren.
+Am Ende jeder Welt wartet ein Boss. Angreifen, wenn er benommen ist (Sterne über dem Kopf),
+den Maulwurf-König, sobald er aus dem Hügel schaut.
