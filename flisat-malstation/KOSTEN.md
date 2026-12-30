@@ -8,17 +8,18 @@ Für eine mögliche Etsy-Kalkulation. Stand: 30.12.2026
 | **Abreißleiste** | PETG | **254 g** | **3,55 €** | **5 h 5 min** | Bambu Studio |
 | **Trennwand** (40 % Füllung) | PETG | **57 g** | **0,80 €** | **1 h 19 min** | Bambu Studio |
 | **Becher Buntstifte** (4a) | PLA | **91 g** | **1,46 €** | **2 h 9 min** | Bambu Studio |
-| Becher Filzstifte (4b) | PLA | ca. 91 g | ca. 1,45 € | offen | geschätzt |
+| **Becher Filzstifte** (4b) | PLA | **91 g** | **1,46 €** | **2 h 10 min** | Bambu Studio |
 | Becher Wachsmaler (4c) | PLA | ca. 60 g | ca. 0,96 € | offen | geschätzt |
-| **Summe** | | **ca. 708 g** | **ca. 10,38 €** | bisher 12 h 17 min | |
+| **Summe** | | **ca. 708 g** | **ca. 10,39 €** | bisher 14 h 27 min | |
 
 ## So sind die Werte entstanden
 
 - **Bambu Studio, Datei 2:** Slicing-Ergebnis vom 29.12.2026: 154,43 g, 51,37 m, Kosten 2,16, Gesamtzeit 3 h 44 min (davon 7 min Vorbereitung), kein Filamentwechsel. Halter und Fingerschutz, so bestätigt.
 - **Bambu Studio, Trennwand mit 40 % Füllung:** 57,21 g, 19,03 m, Kosten 0,80, Gesamtzeit 1 h 19 min (davon 7 min Vorbereitung), kein Filamentwechsel. Eingetragen am 30.12.2026.
 - **Bambu Studio, Becher Buntstifte (4a):** 91,35 g, 30,14 m, Kosten 1,46, Gesamtzeit 2 h 9 min (davon 7 min Vorbereitung), kein Filamentwechsel. Eingetragen am 30.12.2026.
+- **Bambu Studio, Becher Filzstifte (4b):** 91,16 g, 30,08 m, Kosten 1,46, Gesamtzeit 2 h 10 min (davon 7 min Vorbereitung), kein Filamentwechsel. Eingetragen am 30.12.2026.
 - **Bambu Studio, Abreißleiste:** Slicing-Ergebnis vom 29.12.2026: 253,97 g, 84,47 m, Kosten 3,55, Gesamtzeit 5 h 5 min (davon 7 min Vorbereitung), kein Filamentwechsel. Der Screenshot nennt das Teil nicht. Gewicht und Material passen zur Abreißleiste.
-- **Geschätzt:** Gewicht der Becher 4b und 4c aus dem 3D-Modell, mal 15,98 € pro kg PLA (1,46 / 91,35 g). Beim PETG sind es 13,98 € pro kg. Bambu Studio zeigt keine Währung an, Euro ist angenommen.
+- **Geschätzt:** Gewicht der Schale 4c aus dem 3D-Modell, mal 15,98 € pro kg PLA (1,46 / 91,35 g). Beim PETG sind es 13,98 € pro kg. Bambu Studio zeigt keine Währung an, Euro ist angenommen.
 - Die Probescheibe (ca. 22 g) ist nicht mitgerechnet.
 
 Geschätzte Zeilen durch die Werte aus Bambu Studio ersetzen, sobald die Platten gesliced sind.
