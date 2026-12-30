@@ -1,20 +1,21 @@
 # Kosten pro Teil
 
-Für eine mögliche Etsy-Kalkulation. Stand: 29.12.2026
+Für eine mögliche Etsy-Kalkulation. Stand: 30.12.2026
 
 | Teil | Material | Filament | Filamentkosten | Druckzeit | Quelle |
 |---|---|---|---|---|---|
 | **2 Halter und 2 Fingerschutz** (Datei 2) | PETG | **154 g** | **2,16 €** | **3 h 44 min** | Bambu Studio |
 | **Abreißleiste** | PETG | **254 g** | **3,55 €** | **5 h 5 min** | Bambu Studio |
-| Trennwand | PETG | ca. 91 g | ca. 1,27 € | offen | geschätzt |
+| **Trennwand** (40 % Füllung) | PETG | **57 g** | **0,80 €** | **1 h 19 min** | Bambu Studio |
 | Becher Buntstifte | PLA | ca. 91 g | ca. 1,27 € | offen | geschätzt |
 | Becher Filzstifte | PLA | ca. 91 g | ca. 1,27 € | offen | geschätzt |
 | Becher Wachsmaler | PLA | ca. 60 g | ca. 0,84 € | offen | geschätzt |
-| **Summe** | | **ca. 741 g** | **ca. 10,36 €** | bisher 8 h 49 min | |
+| **Summe** | | **ca. 708 g** | **ca. 9,89 €** | bisher 10 h 8 min | |
 
 ## So sind die Werte entstanden
 
 - **Bambu Studio, Datei 2:** Slicing-Ergebnis vom 29.12.2026: 154,43 g, 51,37 m, Kosten 2,16, Gesamtzeit 3 h 44 min (davon 7 min Vorbereitung), kein Filamentwechsel. Halter und Fingerschutz, so bestätigt.
+- **Bambu Studio, Trennwand mit 40 % Füllung:** 57,21 g, 19,03 m, Kosten 0,80, Gesamtzeit 1 h 19 min (davon 7 min Vorbereitung), kein Filamentwechsel. Eingetragen am 30.12.2026.
 - **Bambu Studio, Abreißleiste:** Slicing-Ergebnis vom 29.12.2026: 253,97 g, 84,47 m, Kosten 3,55, Gesamtzeit 5 h 5 min (davon 7 min Vorbereitung), kein Filamentwechsel. Der Screenshot nennt das Teil nicht. Gewicht und Material passen zur Abreißleiste.
 - **Geschätzt:** Gewicht aus dem 3D-Modell, mal 13,98 € pro kg. Dieser Preis ergibt sich aus dem Slicing-Ergebnis (3,55 / 253,97 g). Bambu Studio zeigt keine Währung an, Euro ist angenommen.
 - Für die PLA-Becher ist derselbe Kilopreis angesetzt, ihr echter Preis fehlt noch.

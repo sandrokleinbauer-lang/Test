@@ -19,7 +19,7 @@ Jede Datei wird **einmal** gedruckt. Alles aus **PETG** (Grau oder Schwarz ist e
 | 4 | `4a_Becher_Buntstifte_PLA.3mf` | 1 Becher, 105,5 mm breit | 92 g **PLA** |
 |  | `4b_Becher_Filzstifte_PLA.3mf` | 1 Becher, 105,5 mm breit | 92 g **PLA** |
 |  | `4c_Becher_Wachsmaler_PLA.3mf` | 1 Schale, 105,5 mm breit | 60 g **PLA** |
-| 5 | `5_Trennwand.3mf` | 1 Trennwand mit Klemmring | 91 g |
+| 5 | `5_Trennwand.3mf` | 1 Trennwand mit Klemmring | 57 g |
 
 In `export/` liegt jedes Teil einzeln als STL (schon richtig gedreht) und als STEP, die Probescheibe nur als STL. Alles einmal drucken.
 Die beiden Halter sind verschieden: Der linke hat oben einen Pfosten, er ist der linke Anschlag für die Rolle.
@@ -67,7 +67,8 @@ Die Werte stecken in den 3MF-Dateien. Bitte vor dem Slicen prüfen, denn ohne si
 
 | Teil | Wandschleifen (Wall loops) | Fülldichte (Sparse infill density) | Schichthöhe |
 |---|---|---|---|
-| **Halter, Abreißleiste, Trennwand**, Probescheibe | **6** | **100 %** | 0,2 mm |
+| **Halter, Abreißleiste**, Probescheibe | **6** | **100 %** | 0,2 mm |
+| Trennwand | **6** | **40 %** | 0,2 mm |
 | Fingerschutz | 4 | 20 % | 0,2 mm |
 | Stiftebecher | 3 | 15 % | 0,2 mm |
 
@@ -97,7 +98,7 @@ Bei glatter PEI-Platte Klebestift als Trennmittel auftragen. Feuchtes PETG vorhe
 
 ### Checkliste in der Vorschau (nach „Platte slicen / Slice plate“)
 
-- [ ] Halter, Leiste und Trennwand sind durchgehend gefüllt
+- [ ] Halter und Leiste sind durchgehend gefüllt, die Trennwand mit 40 %
 - [ ] Keine Stützen sichtbar
 - [ ] Richtiges Filament gewählt: Becher PLA, alles andere PETG
 - [ ] Abreißleiste liegt mit Brim ganz auf der Platte
