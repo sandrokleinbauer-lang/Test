@@ -1,0 +1,47 @@
+BAGGER-ABENTEUER AUF DEN FERNSEHER BRINGEN
+==========================================
+
+Fire TV Stick (mit Fire OS)
+---------------------------
+1. Auf dem Stick im Appstore die kostenlose App "Downloader" installieren (von AFTVnews).
+2. Einstellungen > Mein Fire TV > Info: 7-mal auf den Gerätenamen drücken.
+   Danach: Mein Fire TV > Entwickleroptionen > Unbekannte Apps installieren > Downloader: AN.
+3. Am Windows-PC diese ZIP-Datei entpacken und "Auf-den-Fernseher.bat" doppelklicken.
+   Warnt Windows: "Weitere Informationen" > "Trotzdem ausführen".
+   Fragt die Firewall: "Zugriff zulassen".
+4. Die grüne Adresse aus dem Fenster in "Downloader" eintippen (PC und Stick im selben WLAN),
+   dann "Installieren".
+5. Das Spiel liegt jetzt bei den Apps als "Bagger-Abenteuer".
+
+Steht unter "Info" eine Softwareversion, die mit 1. beginnt (Vega OS), erlaubt Amazon
+keine fremden Apps. Dann den waipu-Stick nehmen.
+
+waipu.tv 4K Stick (Android TV)
+------------------------------
+Genauso: "Downloader" aus dem Google Play Store. Unbekannte Apps erlauben unter
+Einstellungen > Apps > Sicherheit und Einschränkungen > Unbekannte Quellen > Downloader.
+(Die Menünamen können je nach Version etwas abweichen.)
+
+Ohne PC, mit Android-Handy
+--------------------------
+App "Send files to TV" auf Handy und Stick installieren, damit die Datei
+Bagger-Abenteuer.apk zum Stick schicken und dort öffnen.
+
+Notlösung ohne Installation
+---------------------------
+"Auf-den-Fernseher.bat" starten und am Fernseher im Internet-Browser die zweite
+Adresse (mit /spiel am Ende) öffnen. Wie flüssig das läuft, hängt vom Fernseher ab.
+Oder Bagger-Abenteuer.html am PC doppelklicken und den PC per HDMI anschließen.
+
+
+STEUERUNG
+=========
+Leicht  (für die Kleinen): Der Bagger fährt und schaufelt allein. OK = hüpfen.
+        Man kann nicht verlieren, über Gruben tragen ihn Ballons.
+Normal: Fernbedienung: Rechts = losfahren, Links = anhalten, OK = springen
+        (zweimal = Doppelsprung), Runter = baggern oder von oben stampfen.
+Controller (PlayStation per Bluetooth): Stick/Steuerkreuz fahren, X springen,
+        Viereck baggern, L1/R1 hupen, Options Pause.
+        Koppeln: SHARE/CREATE + PS-Taste gedrückt halten, bis das Licht schnell blinkt,
+        dann am Stick: Einstellungen > Fernbedienungen und Bluetooth-Geräte.
+Pause:  Zurück oder Play/Pause. Vor-/Zurückspulen = Hupe.

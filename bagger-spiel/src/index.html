@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bagger-Abenteuer</title>
+<meta name="claude:search" content="Ein Jump-and-Run-Spiel im Spielzeug-Look: Ein kleiner Baggerfahrer rollt durch Blumenwiese, Baustelle, Steinbruch und Winterland, springt über Gruben, baggert Sandhaufen frei und belädt Kipplaster. Spielbar mit Fernbedienung, Gamepad, Tastatur oder Touch. Ähnlich wie ein klassisches Plattformspiel, 12 Level, Leicht- und Normal-Modus.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <div id="hud" class="hide">
+    <div id="hearts"></div>
+    <div class="cnt"><i class="nut"></i><b id="hn">0</b></div>
+    <div id="hstars"><i></i><i></i><i></i></div>
+    <div id="prog"><u></u><em></em></div>
+  </div>
+  <div id="hint" class="hide"></div>
+  <div id="shout"></div>
+
+  <section id="title" class="scr hide">
+    <h1 id="logo">Bagger-Abenteuer</h1>
+    <nav>
+      <button id="b-play" class="f big">Los geht’s!</button>
+      <button id="b-mode" class="f"><small>Modus</small><b id="mode-t"></b><em id="mode-d"></em></button>
+      <button id="b-gar" class="f">Garage</button>
+      <button id="b-opt" class="f">Einstellungen</button>
+      <button id="b-exit" class="f hide">Beenden</button>
+    </nav>
+  </section>
+
+  <section id="map" class="scr hide">
+    <h1>Wohin fahren wir?</h1>
+    <div id="worlds"></div>
+    <p class="foot"><i class="nut"></i> <b id="mapnuts">0</b> Muttern gesammelt</p>
+  </section>
+
+  <section id="garage" class="scr hide">
+    <h1>Garage</h1>
+    <p>Mit Muttern schaltest du neue Lacke frei. Du hast <b id="garnuts">0</b>.</p>
+    <div id="paints"></div>
+    <button id="b-garok" class="f big">Fertig</button>
+  </section>
+
+  <section id="options" class="scr hide">
+    <h1>Einstellungen</h1>
+    <button id="o-mus" class="f"></button>
+    <button id="o-sfx" class="f"></button>
+    <button id="o-reset" class="f">Spielstand löschen</button>
+    <button id="b-optok" class="f big">Zurück</button>
+  </section>
+
+  <section id="pause" class="scr mid hide">
+    <div class="panel"><h1>Pause</h1>
+      <button id="p-go" class="f big">Weiter</button>
+      <button id="p-re" class="f">Level neu starten</button>
+      <button id="p-mode" class="f"></button>
+      <button id="p-mus" class="f"></button>
+      <button id="p-map" class="f">Zur Karte</button>
+    </div>
+  </section>
+
+  <section id="result" class="scr mid hide">
+    <div class="panel"><h1 id="r-t">Super gebaggert!</h1>
+      <div id="r-stars"><i></i><i></i><i></i></div>
+      <p><i class="nut"></i> <b id="r-n">0</b> Muttern</p>
+      <p id="r-x"></p>
+      <button id="r-next" class="f big">Weiter</button>
+      <button id="r-re" class="f">Nochmal</button>
+      <button id="r-map" class="f">Zur Karte</button>
+    </div>
+  </section>
+
+  <div id="touch" class="hide">
+    <button id="t-l">◀</button><button id="t-r">▶</button><button id="t-d">Baggern</button><button id="t-j">Springen</button><button id="t-p">II</button>
+  </div>
+</div>
+<div id="wipe" class="in"><div><b id="wt">Bagger wird betankt …</b><u><i id="wp"></i></u></div></div>
+<!--SCRIPTS-->
+</body>
+</html>

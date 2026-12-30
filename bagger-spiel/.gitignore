@@ -1,0 +1,8 @@
+# Bilder der Figur und alles, was sie enthaelt, bleibt privat (nicht ins oeffentliche Repo)
+dist/
+privat/
+art/ui/
+android/res/drawable-xhdpi/
+# Signaturschluessel der App
+android/schluessel.jks
+__pycache__/
