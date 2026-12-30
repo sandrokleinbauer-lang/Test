@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="de.bagger.abenteuer" android:versionCode="2" android:versionName="2.0" android:installLocation="auto">
+  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29"/>
+  <!-- Nur noetig, damit die WebView https-Adressen annimmt; geladen wird ausschliesslich aus der App (Spiel.datei). -->
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <uses-feature android:name="android.hardware.gamepad" android:required="false"/>
+  <application android:label="Bagger-Abenteuer" android:icon="@drawable/icon" android:banner="@drawable/banner" android:isGame="true" android:hardwareAccelerated="true" android:largeHeap="true" android:allowBackup="true" android:theme="@style/Voll">
+    <activity android:name=".Spiel" android:label="Bagger-Abenteuer" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:exported="true"
+      android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|uiMode|touchscreen">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>
