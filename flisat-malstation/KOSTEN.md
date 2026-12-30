@@ -9,8 +9,8 @@ Für eine mögliche Etsy-Kalkulation. Stand: 30.12.2026
 | **Trennwand** (40 % Füllung) | PETG | **57 g** | **0,80 €** | **1 h 19 min** | Bambu Studio |
 | **Becher Buntstifte** (4a) | PLA | **91 g** | **1,46 €** | **2 h 9 min** | Bambu Studio |
 | **Becher Filzstifte** (4b) | PLA | **91 g** | **1,46 €** | **2 h 10 min** | Bambu Studio |
-| Becher Wachsmaler (4c) | PLA | ca. 60 g | ca. 0,96 € | offen | geschätzt |
-| **Summe** | | **ca. 708 g** | **ca. 10,39 €** | bisher 14 h 27 min | |
+| **Schale Wachsmaler** (4c) | PLA | **59 g** | **1,17 €** | **1 h 37 min** | Bambu Studio |
+| **Summe** | | **707 g** | **10,60 €** | **16 h 4 min** | |
 
 ## So sind die Werte entstanden
 
@@ -18,11 +18,12 @@ Für eine mögliche Etsy-Kalkulation. Stand: 30.12.2026
 - **Bambu Studio, Trennwand mit 40 % Füllung:** 57,21 g, 19,03 m, Kosten 0,80, Gesamtzeit 1 h 19 min (davon 7 min Vorbereitung), kein Filamentwechsel. Eingetragen am 30.12.2026.
 - **Bambu Studio, Becher Buntstifte (4a):** 91,35 g, 30,14 m, Kosten 1,46, Gesamtzeit 2 h 9 min (davon 7 min Vorbereitung), kein Filamentwechsel. Eingetragen am 30.12.2026.
 - **Bambu Studio, Becher Filzstifte (4b):** 91,16 g, 30,08 m, Kosten 1,46, Gesamtzeit 2 h 10 min (davon 7 min Vorbereitung), kein Filamentwechsel. Eingetragen am 30.12.2026.
+- **Bambu Studio, Schale Wachsmaler (4c):** 58,70 g, 19,68 m, Kosten 1,17, Gesamtzeit 1 h 37 min (davon 7 min Vorbereitung), kein Filamentwechsel. Eingetragen am 30.12.2026.
 - **Bambu Studio, Abreißleiste:** Slicing-Ergebnis vom 29.12.2026: 253,97 g, 84,47 m, Kosten 3,55, Gesamtzeit 5 h 5 min (davon 7 min Vorbereitung), kein Filamentwechsel. Der Screenshot nennt das Teil nicht. Gewicht und Material passen zur Abreißleiste.
-- **Geschätzt:** Gewicht der Schale 4c aus dem 3D-Modell, mal 15,98 € pro kg PLA (1,46 / 91,35 g). Beim PETG sind es 13,98 € pro kg. Bambu Studio zeigt keine Währung an, Euro ist angenommen.
+- **Preis pro kg**, aus den Slicing-Ergebnissen: PETG 13,98 €, PLA für 4a und 4b etwa 16 €, PLA für 4c 19,93 €. Bambu Studio zeigt keine Währung an, Euro ist angenommen.
 - Die Probescheibe (ca. 22 g) ist nicht mitgerechnet.
 
-Geschätzte Zeilen durch die Werte aus Bambu Studio ersetzen, sobald die Platten gesliced sind.
+Alle Werte stammen aus Bambu Studio, vor dem Druck. Echter Verbrauch und echte Zeit können etwas abweichen.
 
 ## Weniger Füllung: was geht, was nicht
 
